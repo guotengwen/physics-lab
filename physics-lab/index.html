@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>物理可视化平台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <p class="eyebrow">高中物理学习与科幻想象</p>
+      <h1>物理可视化平台</h1>
+      <p class="header-text">
+        本平台展示的是简化模型下，改变物理常数对特定现象的影响。
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="module-section">
+      <div class="section-heading">
+        <p class="eyebrow">版本 0.4</p>
+        <h2>模块一：改变物理常数</h2>
+        <p>
+          先从两个最有代表性的常数开始：光速 c 和万有引力常数 G。
+          真实物理数值用于理解和计算，动画画面使用适合教学展示的缩放值。
+        </p>
+      </div>
+
+      <article class="experiment-block">
+        <div class="block-heading">
+          <h3>常数一：光速 c</h3>
+          <p>
+            当飞船速度不变但光速降低时，v/c 会变大，时间膨胀与长度收缩会更加明显。
+          </p>
+          <p class="constant-intro">
+            光速 c 是狭义相对论中的核心常数，代表真空中光传播的速度。它不仅是“光有多快”，
+            也决定了时间、空间和速度之间的关系：当物体速度接近光速时，时间膨胀和长度收缩会变得明显。
+          </p>
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-canvas-wrap">
+            <canvas id="relativityCanvas" width="900" height="420"></canvas>
+          </div>
+
+          <aside class="stage-side">
+            <div class="stage-card">
+              <h4>调整面板</h4>
+              <label for="lightSpeedSlider">
+                光速倍率
+                <strong id="lightSpeedMultiplierText">1.0 倍</strong>
+              </label>
+              <input
+                id="lightSpeedSlider"
+                type="range"
+                min="0.1"
+                max="10"
+                step="0.1"
+                value="1"
+              />
+
+              <label for="spaceshipSpeedSlider">
+                飞船速度
+                <strong id="spaceshipSpeedText">150000 km/s</strong>
+              </label>
+              <input
+                id="spaceshipSpeedSlider"
+                type="range"
+                min="0"
+                max="299000000"
+                step="1000000"
+                value="150000000"
+              />
+
+              <p class="helper-text">
+                当前光速：<strong id="currentLightSpeedText">299792458 m/s</strong>
+              </p>
+            </div>
+
+            <div class="stage-card result-card">
+              <h4>图内关键结果</h4>
+              <div class="mini-result">
+                <span>v/c</span>
+                <strong id="stageBetaText">0.500</strong>
+              </div>
+              <div class="mini-result">
+                <span>洛伦兹因子 γ</span>
+                <strong id="stageGammaText">1.15</strong>
+              </div>
+              <div class="mini-result">
+                <span>飞船长度</span>
+                <strong id="stageLengthText">86.60%</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="relativityWarning" class="warning-box hidden">
+          飞船速度已经达到或超过当前光速，狭义相对论公式不再适用。
+        </div>
+
+        <section class="below-panel">
+          <h4>数据面板</h4>
+          <div class="data-grid">
+            <div class="data-box">
+              <span class="data-label">v/c 比值</span>
+              <strong id="betaText">0.500</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">洛伦兹因子 γ</span>
+              <strong id="gammaText">1.15</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">地球时钟</span>
+              <strong id="earthTimeText">0.00 s</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">飞船时钟</span>
+              <strong id="shipTimeText">0.00 s</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">飞船长度</span>
+              <strong id="lengthText">86.60%</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="below-panel calculation-panel">
+          <h4>计算板块</h4>
+          <p id="lightSpeedFormulaText"><code>currentLightSpeed = 299792458 * 1.0</code></p>
+          <p id="betaFormulaText"><code>beta = spaceshipSpeed / currentLightSpeed</code></p>
+          <p id="gammaFormulaText"><code>gamma = 1 / Math.sqrt(1 - beta * beta)</code></p>
+          <p id="lengthFormulaText"><code>飞船长度比例 = 1 / gamma</code></p>
+        </section>
+      </article>
+
+      <article class="experiment-block">
+        <div class="block-heading">
+          <h3>常数二：万有引力常数 G</h3>
+          <p>
+            G 倍率会同时影响自由落体和双天体运动。这里使用教学缩放模型，让变化更容易被观察。
+          </p>
+          <p class="constant-intro">
+            万有引力常数 G 决定了质量之间引力作用的强弱。在真实宇宙中，G 与天体质量、距离共同决定行星轨道、
+            潮汐和自由落体等现象；在这个平台中，我们通过改变 G 倍率来观察“引力变强或变弱”带来的后果。
+          </p>
+        </div>
+
+        <h4 class="sub-title">自由落体实验</h4>
+        <div class="demo-stage">
+          <div class="demo-canvas-wrap">
+            <canvas id="gravityCanvas" width="900" height="420"></canvas>
+          </div>
+
+          <aside class="stage-side">
+            <div class="stage-card">
+              <h4>调整面板</h4>
+              <label for="gSlider">
+                G 倍率
+                <strong id="gMultiplierText">1.0 倍</strong>
+              </label>
+              <input
+                id="gSlider"
+                type="range"
+                min="0.1"
+                max="5"
+                step="0.1"
+                value="1"
+              />
+              <div class="button-row">
+                <button id="resetFallButton" type="button">重新开始下落</button>
+              </div>
+            </div>
+
+            <div class="stage-card result-card">
+              <h4>图内关键结果</h4>
+              <div class="mini-result">
+                <span>重力加速度</span>
+                <strong id="stageGravityAccelerationText">9.80 m/s²</strong>
+              </div>
+              <div class="mini-result">
+                <span>小球高度</span>
+                <strong id="stageBallHeightText">100.00 m</strong>
+              </div>
+              <div class="mini-result">
+                <span>小球速度</span>
+                <strong id="stageBallVelocityText">0.00 m/s</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="below-panel">
+          <h4>数据面板</h4>
+          <div class="data-grid">
+            <div class="data-box">
+              <span class="data-label">当前重力加速度</span>
+              <strong id="gravityAccelerationText">9.80 m/s²</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">小球高度</span>
+              <strong id="ballHeightText">100.00 m</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">小球速度</span>
+              <strong id="ballVelocityText">0.00 m/s</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">实验状态</span>
+              <strong id="fallStatusText">下落中</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="below-panel calculation-panel">
+          <h4>计算板块</h4>
+          <p id="gravityFormulaText"><code>g = 9.8 * gMultiplier</code></p>
+          <p id="fallVelocityFormulaText"><code>速度更新：v = v + g * Δt</code></p>
+          <p id="fallHeightFormulaText"><code>高度更新：h = h - v * Δt</code></p>
+        </section>
+
+        <h4 class="sub-title">天体参考数据表</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>天体</th>
+                <th>质量 kg</th>
+                <th>平均半径 km</th>
+                <th>体积 km³</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>太阳</td>
+                <td>1.989e30</td>
+                <td>696000</td>
+                <td>1.412e18</td>
+              </tr>
+              <tr>
+                <td>地球</td>
+                <td>5.972e24</td>
+                <td>6371</td>
+                <td>1.083e12</td>
+              </tr>
+              <tr>
+                <td>月球</td>
+                <td>7.35e22</td>
+                <td>1737.5</td>
+                <td>2.197e10</td>
+              </tr>
+              <tr>
+                <td>火星</td>
+                <td>6.417e23</td>
+                <td>3389.5</td>
+                <td>1.6318e11</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="sub-title">天体运行实验</h4>
+        <div class="demo-stage orbit-demo-stage">
+          <div class="demo-canvas-wrap">
+            <canvas id="orbitCanvas" width="900" height="500"></canvas>
+          </div>
+
+          <aside class="stage-side">
+            <div class="stage-card">
+              <h4>调整面板</h4>
+              <label for="orbitGSlider">
+                G 倍率
+                <strong id="orbitGMultiplierText">1.0 倍</strong>
+              </label>
+              <input
+                id="orbitGSlider"
+                type="range"
+                min="0.1"
+                max="5"
+                step="0.1"
+                value="1"
+              />
+
+              <div class="field-group compact-field">
+                <label for="centralPresetSelect">中心天体 A 预设</label>
+                <select id="centralPresetSelect">
+                  <option value="sun">太阳</option>
+                  <option value="earth">地球</option>
+                  <option value="moon">月球</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </div>
+
+              <div class="field-group compact-field">
+                <label for="orbitingPresetSelect">运动天体 B 预设</label>
+                <select id="orbitingPresetSelect">
+                  <option value="earth">地球</option>
+                  <option value="moon">月球</option>
+                  <option value="mars">火星</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </div>
+
+              <div class="field-group compact-field">
+                <label for="centralMassInput">中心天体质量 kg</label>
+                <input id="centralMassInput" type="number" step="any" value="1.989e30" />
+              </div>
+
+              <div class="field-group compact-field">
+                <label for="orbitingMassInput">运动天体质量 kg</label>
+                <input id="orbitingMassInput" type="number" step="any" value="5.972e24" />
+              </div>
+
+              <div class="field-group compact-field">
+                <label for="centralRadiusInput">中心天体半径 km</label>
+                <input id="centralRadiusInput" type="number" step="any" value="696000" />
+              </div>
+
+              <div class="field-group compact-field">
+                <label for="orbitingRadiusInput">运动天体半径 km</label>
+                <input id="orbitingRadiusInput" type="number" step="any" value="6371" />
+              </div>
+
+              <label for="initialDistanceSlider">
+                初始距离
+                <strong id="initialDistanceText">170 px</strong>
+              </label>
+              <input
+                id="initialDistanceSlider"
+                type="range"
+                min="90"
+                max="300"
+                step="5"
+                value="170"
+              />
+
+              <label for="initialSpeedSlider">
+                初始速度
+                <strong id="initialSpeedText">115 px/s</strong>
+              </label>
+              <input
+                id="initialSpeedSlider"
+                type="range"
+                min="20"
+                max="260"
+                step="5"
+                value="115"
+              />
+
+              <div class="button-row">
+                <button id="resetOrbitButton" type="button">重置轨道</button>
+              </div>
+            </div>
+
+            <div class="stage-card result-card">
+              <h4>图内关键结果</h4>
+              <div class="mini-result">
+                <span>轨道状态</span>
+                <strong id="stageOrbitStatusText">运行中</strong>
+              </div>
+              <div class="mini-result">
+                <span>距离</span>
+                <strong id="stageOrbitDistanceText">170 px</strong>
+              </div>
+              <div class="mini-result">
+                <span>速度</span>
+                <strong id="stageOrbitSpeedText">115 px/s</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="below-panel">
+          <h4>数据面板</h4>
+          <div class="data-grid">
+            <div class="data-box">
+              <span class="data-label">轨道状态</span>
+              <strong id="orbitStatusText">运行中</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">当前距离</span>
+              <strong id="orbitDistanceText">170 px</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">当前速度</span>
+              <strong id="orbitSpeedText">115 px/s</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">轨道引力强度</span>
+              <strong id="orbitGravityText">1.0 倍</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">中心天体 A</span>
+              <strong id="centralBodyText">太阳</strong>
+            </div>
+            <div class="data-box">
+              <span class="data-label">运动天体 B</span>
+              <strong id="orbitingBodyText">地球</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="below-panel calculation-panel">
+          <h4>计算板块</h4>
+          <p id="orbitMuFormulaText"><code>轨道引力参数 = 教学缩放值 * gMultiplier * 质量缩放</code></p>
+          <p id="orbitAccelerationFormulaText"><code>轨道加速度 = 轨道引力参数 / r²</code></p>
+          <p>
+            真实质量、半径、体积用于显示和产生相对影响；Canvas 绘图半径经过缩放，
+            所以画面不会按照真实太阳、地球、月球尺寸直接绘制。
+          </p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
